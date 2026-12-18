@@ -39,8 +39,9 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-5. Open http://127.0.0.1:8000 in your browser.
-6. Open http://127.0.0.1:8000/admin to add products.
+5. Open https://kailash-ecommerce-store.onrender.com in your browser.
+6. Open https://kailash-ecommerce-store.onrender.com/admin to add products.
+7. Login: admin / admin123
 
 ## Author
 
