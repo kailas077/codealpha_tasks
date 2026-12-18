@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card" style="text-align:center;">
+    <h2>@{{ profile_user.username }}</h2>
+    <p class="meta" style="margin:8px 0;">
+        <strong>{{ posts.count }}</strong> Posts &bull;
+        <strong>{{ profile.followers.count }}</strong> Followers &bull;
+        <strong>{{ profile_user.following.count }}</strong> Following
+    </p>
+    {% if user != profile_user %}
+        <a href="{% url 'follow_toggle' profile_user.username %}" class="btn {% if is_following %}btn-outline{% endif %}" style="margin-top:8px;">
+            {% if is_following %}Unfollow{% else %}Follow{% endif %}
+        </a>
+    {% endif %}
+</div>
+<h3>Posts by @{{ profile_user.username }}</h3>
+{% for post in posts %}
+<div class="card" style="margin-top:12px;">
+    <p>{{ post.caption }}</p>
+    {% if post.image_url %}
+        <img src="{{ post.image_url }}" class="post-img" alt="Post image">
+    {% endif %}
+    <p class="meta">❤️ {{ post.total_likes }} Likes &bull; {{ post.created_at|date:"d M Y" }}</p>
+</div>
+{% empty %}
+<p class="meta" style="margin-top:10px;">No posts yet.</p>
+{% endfor %}
+{% endblock %}

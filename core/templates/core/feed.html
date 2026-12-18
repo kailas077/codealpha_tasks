@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2 style="margin-bottom: 18px; font-size: 22px; font-weight: 600;">Latest Posts</h2>
+{% for post in posts %}
+<div class="card">
+    <div class="post-header">
+        <a href="{% url 'profile' post.author.username %}" class="user-info">
+            <div class="avatar">{{ post.author.username|first }}</div>
+            <div>
+                <div class="username">@{{ post.author.username }}</div>
+                <div class="meta">{{ post.created_at|date:"d M Y, H:i" }}</div>
+            </div>
+        </a>
+    </div>
+
+    <p class="caption">{{ post.caption }}</p>
+    {% if post.image_url %}
+        <img src="{{ post.image_url }}" class="post-img" alt="Post image">
+    {% endif %}
+
+    <div>
+        <a href="{% url 'like_post' post.id %}" class="btn-like {% if user in post.likes.all %}liked{% endif %}">
+            {% if user in post.likes.all %}❤️ Liked{% else %}🤍 Like{% endif %} ({{ post.total_likes }})
+        </a>
+    </div>
+
+    <div class="comments-section">
+        <p class="meta"><strong>Comments ({{ post.comments.count }})</strong></p>
+        {% for comment in post.comments.all %}
+            <div class="comment-item">
+                <strong>@{{ comment.user.username }}:</strong> {{ comment.text }}
+            </div>
+        {% endfor %}
+        <form method="post" action="{% url 'add_comment' post.id %}" class="comment-form">
+            {% csrf_token %}
+            <input type="text" name="text" placeholder="Write a comment..." required>
+            <button type="submit" class="btn">Post</button>
+        </form>
+    </div>
+</div>
+{% empty %}
+<div class="card" style="text-align: center; padding: 40px 20px;">
+    <p style="margin-bottom: 14px; color: #6b7280;">No posts yet. Be the first to share something!</p>
+    <a href="{% url 'create_post' %}" class="btn">+ Create First Post</a>
+</div>
+{% endfor %}
+{% endblock %}

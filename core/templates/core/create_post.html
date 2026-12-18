@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 12px;">Create New Post</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Caption</label>
+        <textarea name="caption" rows="3" placeholder="What's on your mind?" required></textarea>
+        <label>Image URL (optional)</label>
+        <input type="url" name="image_url" placeholder="https://example.com/photo.jpg">
+        <button type="submit" class="btn">Share Post</button>
+    </form>
+</div>
+{% endblock %}
