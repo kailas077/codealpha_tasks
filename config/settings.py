@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-xa2rwdf#a_pm8rd^zf&en5-z+=8ql8$912dpg!4-g8td$z0074
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['kailash077.pythonanywhere.com', '127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -132,3 +132,4 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'product_list'
 LOGOUT_REDIRECT_URL = 'product_list'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
