@@ -1,28 +1,26 @@
 {% extends 'store/base.html' %}
 
 {% block content %}
+<div class="hero">
+    <h1>Welcome to My Store</h1>
+    <p>Discover amazing products at the best prices. Fast & simple shopping.</p>
+</div>
+
 <h2>Our Products</h2>
-<input type="text" id="search" placeholder="Search products..." style="padding:10px; width:100%; max-width:400px; margin-bottom:15px;">
 <div class="grid">
     {% for product in products %}
-    <div class="card product-card">
-        {% if product.image %}
-            <img src="{{ product.image.url }}" alt="{{ product.name }}">
-        {% elif product.image_url %}
-            <img src="{{ product.image_url }}" alt="{{ product.name }}">
-        {% endif %}
-                <h3><a href="{% url 'product_detail' product.id %}" style="color: #222; text-decoration: none;">{{ product.name }}</a></h3>
+    <div class="card">
+        <a href="{% url 'product_detail' product.id %}">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% elif product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            {% endif %}
+        </a>
+        <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
         <p class="price">₹{{ product.price }}</p>
+        <a href="{% url 'product_detail' product.id %}" class="btn btn-full">View Details</a>
     </div>
     {% endfor %}
 </div>
-<script>
-document.getElementById('search').addEventListener('input', function () {
-    const text = this.value.toLowerCase();
-    document.querySelectorAll('.product-card').forEach(function (card) {
-        const name = card.querySelector('h3').textContent.toLowerCase();
-        card.style.display = name.includes(text) ? '' : 'none';
-    });
-});
-</script>
 {% endblock %}
