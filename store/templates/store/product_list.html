@@ -2,9 +2,10 @@
 
 {% block content %}
 <h2>Our Products</h2>
+<input type="text" id="search" placeholder="Search products..." style="padding:10px; width:100%; max-width:400px; margin-bottom:15px;">
 <div class="grid">
     {% for product in products %}
-    <div class="card">
+    <div class="card product-card">
         {% if product.image %}
             <img src="{{ product.image.url }}" alt="{{ product.name }}">
         {% elif product.image_url %}
@@ -15,4 +16,13 @@
     </div>
     {% endfor %}
 </div>
+<script>
+document.getElementById('search').addEventListener('input', function () {
+    const text = this.value.toLowerCase();
+    document.querySelectorAll('.product-card').forEach(function (card) {
+        const name = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = name.includes(text) ? '' : 'none';
+    });
+});
+</script>
 {% endblock %}
