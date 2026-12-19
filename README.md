@@ -1,3 +1,8 @@
+## 📌 Completed Tasks
+
+- **Task 1 – E-commerce Store:** Located in this `main` branch | [Live Demo](https://kailash-ecommerce-store.onrender.com)
+- **Task 2 – Mini Social Media Platform (MiniSocial):** [View Source Code (`task2-social-media` branch)](https://github.com/kailas077/codealpha_tasks/tree/task2-social-media)
+
 # Simple E-commerce Store
 
 A basic e-commerce website built with Django, HTML, CSS and JavaScript.
